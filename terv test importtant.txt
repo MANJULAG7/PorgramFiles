@@ -1,0 +1,272 @@
+
+# What will be the output of the following Python code? 
+def foo(): 
+    try: 
+        return 1 
+    finally: 
+        return 2 
+k = foo() 
+print(k) 
+
+o/p: 2
+
+The try block has return 1, so Python prepares to return 1.
+But before the function actually returns, Python must execute the finally block.
+The finally block has its own return 2, which overrides the earlier return 1.
+
+______________________________________________________________________________
+
+# What will be the output of the following Python program? 
+def foo(x): 
+    x[0] = ['def'] 
+    x[1] = ['abc'] 
+    return id(x) 
+q = ['abc', 'def'] 
+print(id(q) == foo(q)) 
+
+o/p: True
+ Here we pass refernce, change the value in same reference
+
+________________________________________________________________________________
+partition()
+ it  split the string based on the string given in partirion method
+final output syntax:
+('before part, part, after parttion)
+
+
+print('carxyzrcarxyzrcar'. partition('xyzr'))
+('car', 'xyzr', 'carxyzrcar')
+
+print('car'. partition('xyzr'))
+('car','','')
+
+Here 'xyzr' isn't found, so the result is:
+Entire string goes to the first element,
+The other two are empty strings.
+
+________________________________________________________________________________
+
+# The output of below Python program: 
+def find(a, b): 
+    print(type(b)) 
+find('letters',a='1',b='2') 
+give error because variable and positional argument are xsame, we cannot use same argument in function
+
+
+________________________________________________________________________________
+print('abcd'.translate('a'.maketrans('abc', 'bcd')))
+maketrans ---> arguments must be same lenght
+
+maketrans -->  creates mapping 
+                        a  --> b    
+                        b ---> c
+                        c ---> d
+
+translate will replace the each character
+abcd   ==== a   ----> b
+                   b    ----> c
+                   c  ----> d
+                   no assigning in d. so d is
+output: bcdd
+
+
+
+____________________________________________________________________
+
+
+
+class A:
+    def __init__ (self):
+        self.multiply(15)
+    def multiply(self, i):
+        self.i = 4 * i;
+
+# An exception is thrown
+
+class B(A):
+    def __init__ (self):
+        super() .__init__ ()
+        print(self.i)
+
+
+    # def multiply(self, i):
+    #     self.i = 2 * i;
+obj = B()
+
+____________________________________________________________________
+
+
+class A:
+    def __init__ (self, x, y):
+        self.x = x
+        self.y = y
+    def __str__ (self):
+        return 1
+    
+    def __eq__ (self, other):
+        return self.x * self.y == other.x * other.y
+objl = A(5,2)
+obj2 = A(2, 5)
+print(objl == obj2)
+
+__eq__(self,other)   ---> when use equals operator it works
+
+self ---> instance of a current object
+other  ---> is there any other instance of that class
+
+print(obj1 == obj2)
+internally works as obj1.__eq__(obj2)
+
+output: true
+
+
+____________________________________________________________________
+
+class change:
+    def __init__(self, x, y, z):
+        self.a = x + y + z  # Note: 'Z' → corrected to 'z'
+
+x = change(1, 2, 3)
+y = getattr(x, 'a')         # gets value of x.a → 1+2+3 = 6
+setattr(x, 'a', y + 1)      # sets x.a = 6 + 1 = 7
+print(x.a)
+
+getattr (obj, attri)----> get the particular attribute value and it is assigned another variable
+setattr(obj, attri, valu) ---> get the attribute from the object and changet it value as valu
+
+o/p:7
+
+____________________________________________________________________
+class A:
+    pass
+
+class B(A):
+    pass
+
+obj = B()
+
+print(isinstance(obj, A))
+
+
+output: true
+obj is an instance of B
+
+B inherits from A
+
+So, obj is an instance of A (through inheritance)
+
+____________________________________________________________________
+
+lock --> basic lock
+             Once a thread acquires it, any further attempt to acquire it again (even by the same thread) will block or deadlock.
+
+RLock  ---> (Reentrant Lock):
+              Can be acquired multiple times by the same thread without blocking.
+
+Internally keeps count of how many times it has been acquired and must be released the same number of times.
+____________________________________________________________________
+
+
+
+a = ['Learn', 'Quiz', 'Practice', 'Contribute']
+b = a          # b references the same list as a
+c = a[:]        # c is a new list, but a copy of a
+
+b[0] = 'Code'   # This modifies the first element of the list b (and a because they reference the same list)
+c[1] = 'Mcq'    # This modifies the second element of the list c
+
+count = 0
+
+# Iterate through a, b, c and check conditions
+for lst in (a, b, c):
+    if lst[0] == 'Code':   # Check if the first element is 'Code'
+        count += 1
+    if lst[1] == 'Mcq':    # Check if the second element is 'Mcq'
+        count += 10
+
+print(count)
+
+
+output: 12
+____________________________________________________________________
+
+li = ['a', 'b', 'c'] *-3
+print(li)
+if positive (3) --> multiply the list 3 time [a,b,c,a,b,c,a,b,c]
+if negative(-3) -->This will print an empty list, because multiplying the list by -3 effectively causes it to be repeated 0 times.
+
+ouput: []
+
+____________________________________________________________________
+
+tup = {}
+tup[(1, 2, 4)] = 8
+tup[(4, 2, 1)] = 10
+tup[(1, 2)] = 12
+
+sum1 = 0
+for k in tup:
+    print(k)
+    sum1 += tup[k]
+
+print(len(tup) + sum1)
+print(tup)
+
+here tuples are used as a key in dictionary. why?
+we can use tuple as key, because it is immutable, if it  is immutable we can use.
+
+____________________________________________________________________
+
+
+a = 2
+b = '3.77'
+c = -8
+s = '{0:.4f} {0:3d} {2} {1}'.format(a, b, c)
+print(s)
+
+0 ----> a  ----> 0:.4f} {0:3d}
+1----> b   ----> {1}
+2 ----> c  ----> {2} 
+____________________________________________________________________
+class A:
+    def __eq__(self, other):
+        return True
+
+print(A() == A())
+
+Anoymous object create create instantly at different memory
+so they are not have same refernce. normally it print False
+but we overwrite it in class A
+even it is false it return true
+__eq__ method work as ==
+
+output: True
+
+____________________________________________________________________
+
+print('{:}'.format(1112223334))   # ➜ Output: 1112223334
+This simply tells Python: format the number as-is.
+
+{:,}.format(1112223334))---> separate the numbers by comma   1,112,223,334
+____________________________________________________________________
+
+pow(x,y,z)   -> inbuilt method
+
+(x**y) % z
+
+
+____________________________________________________________________
+
+sorted has three arguments
+sorted(iterable, key=None, reverse=False)
+for dictionary
+         sorted(dict.items(), key = lambda i = i[1], reverse = True)
+          dict.items()  ---> it gives list of key - value pair
+          based on each item 1 index value we sorted it
+          reverse   ---> sort and reverse it 
+____________________________________________________________________
+
+
+
+
+

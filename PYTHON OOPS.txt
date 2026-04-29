@@ -1,0 +1,26 @@
+PYTHON OOPS
+
+Dunder variable
+__init__
+__new__
+__name__
+__main__
+
+contacts manager
+
+packages OS
+
+documentation                                                     enumerate()---> purpose
+
+numpy package                                                                 id method ------> gives memoery addresss of the element
+readimg - method
+
+API
+Collection
+json
+
+
+
+oops
+--------
+class variable
